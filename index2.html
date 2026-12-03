@@ -1,384 +1,450 @@
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  图像解决方案：同一套手机端底部导航，两种实现方式对比
+    方案一：iconfont 字体图标（@font-face + 伪元素）
+    方案二：SVG symbol 雪碧图（symbol + use，currentColor 随文字色变化）
+  参照原图：手机端京东“我的”页 与 “新品”页截图
+-->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>图像解决方案 · 京东移动端下导航 - 邹思成 23001010601</title>
-<!--
-  项目：图像解决方案 —— 京东移动端自适应下导航
-  学号：23001010601  姓名：邹思成  班级：计算机23006班
-  说明：用两种图像技术实现京东 App 底部导航（下导航）：
-    方案一：字体图标（iconfont 字体 + @font-face + :before 伪元素）
-    方案二：SVG（symbol + use 雪碧图方式，currentColor 随字体变色）
-  要求点：自适应宽度（flex 均分）、底部固定、CSS 修饰图标（大小/颜色/角标/选中态）
--->
+<title>手机端下导航的两种图像方案 - 邹思成 23001010601</title>
 <link rel="stylesheet" href="iconfont/iconfont.css">
 <style>
-  /* ============ 全局公共 CSS（zsc 命名空间，含姓名缩写）============ */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-    background: #f4f4f4;
-    color: #333;
-    font-size: 12px;
+    font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #080808; color: #eee; font-size: 13px;
   }
   a { text-decoration: none; color: inherit; }
-  ul, ol { list-style: none; }
+  ul { list-style: none; }
 
-  .zsc-page-title {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 18px 16px 6px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #e1251b;
-  }
-  .zsc-page-sub {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 16px 14px;
-    color: #999;
-  }
+  /* ============ 页面头 ============ */
+  .zsc-head { max-width: 900px; margin: 0 auto; padding: 20px 16px 8px; }
+  .zsc-head h1 { font-size: 19px; color: #ff3b47; }
+  .zsc-head p { font-size: 12px; color: #9a9a9a; line-height: 1.9; margin-top: 6px; }
 
-  /* 两台手机样机：宽屏并排、窄屏纵向堆叠（自适应） */
+  /* ============ 两台样机 ============ */
   .zsc-phones {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    padding: 0 16px 30px;
+    max-width: 900px; margin: 0 auto; padding: 8px 16px 30px;
+    display: flex; gap: 26px; align-items: flex-start; justify-content: center; flex-wrap: wrap;
   }
-  .zsc-plan-title {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 10px 0;
-    color: #333;
-  }
-  .zsc-plan-title span { color: #e1251b; }
+  .zsc-phone-wrap { width: 390px; max-width: 100%; }
+  .zsc-plan-title { text-align: center; font-size: 13px; color: #cfcfcf; padding: 10px 0; line-height: 1.6; }
+  .zsc-plan-title b { color: #ff3b47; }
 
-  /* 手机外壳：相对定位容器，下导航在其内部“固定”到底部 */
   .zsc-phone {
+    width: 100%; background: #0b0b0b; border: 1px solid #2a2a2a;
+    border-radius: 22px; overflow: hidden; position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,.55);
+  }
+  .zsc-status {
+    display: flex; justify-content: space-between; font-size: 11px; color: #ddd;
+    padding: 8px 16px 4px;
+  }
+
+  /* ============ 我的页 ============ */
+  .zsc-me-top { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px 12px; }
+  .zsc-avatar {
+    width: 54px; height: 54px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 30%, #ffd0d8, #ff5b7a 55%, #c02a4a);
     position: relative;
-    width: 100%;
-    max-width: 380px;
-    height: 700px;
-    background: #fff;
-    border: 1px solid #e3e3e3;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  .zsc-avatar::after {
+    content: "🐶"; position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center; font-size: 24px;
+  }
+  .zsc-me-info { flex: 1; min-width: 0; }
+  .zsc-me-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .zsc-me-chip {
+    display: inline-block; margin-top: 5px; font-size: 10px; color: #c9a86a;
+    border: 1px solid #6b5530; border-radius: 999px; padding: 1px 7px;
+  }
+  .zsc-student {
+    width: 118px; flex: none; border-radius: 8px; padding: 8px 10px;
+    background: linear-gradient(135deg,#2a2f45,#3b4368); font-size: 10.5px; line-height: 1.6;
+  }
+  .zsc-student b { display: block; font-size: 12px; color: #dbe6ff; }
+  .zsc-student span { color: #9fb0d8; }
+
+  .zsc-me-stats { display: grid; grid-template-columns: repeat(5,1fr); padding: 4px 10px 12px; text-align: center; }
+  .zsc-me-stat b { display: block; font-size: 15px; }
+  .zsc-me-stat span { font-size: 10.5px; color: #8f8f8f; }
+  .zsc-more { font-size: 10.5px; color: #8f8f8f; display: flex; align-items: center; justify-content: center; }
+
+  .zsc-daily {
+    margin: 0 12px 12px; border-radius: 8px; padding: 10px 12px;
+    background: linear-gradient(90deg,#3a1a14,#241414);
+    display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+  }
+  .zsc-daily em { font-style: normal; color: #ffcf8a; }
+  .zsc-daily button {
+    background: #e1251b; color: #fff; border: 0; border-radius: 999px;
+    font-size: 11.5px; padding: 5px 12px;
   }
 
-  /* 手机内容区（可滚动，底部留出导航高度） */
-  .zsc-phone-body {
-    height: 100%;
-    overflow-y: auto;
-    padding-bottom: 60px; /* 给固定下导航留位 */
+  .zsc-me-row {
+    display: flex; padding: 10px 14px; gap: 18px; font-size: 12px; color: #d8d8d8;
+    border-top: 1px solid #1f1f1f;
   }
-  .zsc-phone-body::-webkit-scrollbar { width: 0; }
+  .zsc-me-row b { font-size: 13px; margin-left: 4px; }
+  .zsc-me-row span:last-child { margin-left: auto; color: #8a8a8a; }
 
-  /* 模拟京东移动端页头 */
-  .zsc-m-header {
-    background: linear-gradient(180deg, #e1251b, #f0544a);
-    padding: 12px 12px 14px;
+  .zsc-orders { display: grid; grid-template-columns: repeat(6,1fr); padding: 16px 10px 14px; text-align: center; }
+  .zsc-order-ico { font-size: 19px; display: block; margin-bottom: 6px; color: #dfe3ea; position: relative; }
+  .zsc-order-name { font-size: 10.5px; color: #a8a8a8; }
+  .zsc-order-badge {
+    position: absolute; top: -6px; right: 6px; background: #e1251b; color: #fff;
+    font-size: 9px; border-radius: 999px; padding: 0 4px;
   }
-  .zsc-m-search {
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border-radius: 15px;
-    height: 30px;
-    padding: 0 12px;
-    color: #999;
-    gap: 6px;
-  }
-  .zsc-m-banner {
-    margin: 10px 10px 0;
-    height: 120px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 700;
-  }
-  .zsc-m-banner.b2 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
 
-  /* 模拟商品流 */
-  .zsc-m-goods {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 10px;
-  }
-  .zsc-m-good {
-    background: #fff;
-    border: 1px solid #f0f0f0;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .zsc-m-good-img { height: 120px; }
-  .zsc-m-good-info { padding: 8px; }
-  .zsc-m-good-name {
-    font-size: 12px;
-    line-height: 1.4;
-    height: 34px;
-    overflow: hidden;
-  }
-  .zsc-m-good-price { color: #e1251b; font-size: 16px; font-weight: 800; margin-top: 4px; }
-  .g1 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
-  .g2 { background: linear-gradient(135deg, #89f7fe, #66a6ff); }
-  .g3 { background: linear-gradient(135deg, #d299c2, #fef9d7); }
-  .g4 { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+  .zsc-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 10px 12px; }
+  .zsc-tile { background: #151515; border-radius: 10px; padding: 10px; min-height: 118px; }
+  .zsc-tile h3 { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+  .zsc-tile li { font-size: 10.5px; color: #a8a8a8; line-height: 1.9; }
+  .zsc-tile-tag { color: #ff6a5a; }
 
-  /* ============ 下导航公共：自适应宽度 + 底部固定 ============ */
+  .zsc-me-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 10px 14px; }
+  .zsc-me-card { border-radius: 10px; height: 110px; position: relative; overflow: hidden; }
+  .zsc-me-card span {
+    position: absolute; left: 8px; bottom: 8px; font-size: 11px;
+    background: rgba(0,0,0,.4); border-radius: 4px; padding: 2px 6px;
+  }
+
+  /* ============ 新品页 ============ */
+  .zsc-new-tabs { display: flex; align-items: center; gap: 16px; padding: 8px 12px 6px; overflow-x: auto; scrollbar-width: none; }
+  .zsc-new-tabs::-webkit-scrollbar { display: none; }
+  .zsc-new-tab { font-size: 15px; color: #b9b9b9; white-space: nowrap; }
+  .zsc-new-tab.active { color: #fff; font-weight: 700; font-size: 17px; }
+  .zsc-new-tab i {
+    font-style: normal; font-size: 9px; background: #123f25; color: #35d07f;
+    border-radius: 3px; padding: 1px 3px; vertical-align: top;
+  }
+  .zsc-new-search { display: flex; align-items: center; gap: 8px; padding: 4px 12px 10px; }
+  .zsc-new-search-box {
+    flex: 1; display: flex; align-items: center; gap: 6px; background: #fff;
+    border: 1.5px solid #e1251b; border-radius: 999px; padding: 6px 12px;
+  }
+  .zsc-new-search-box input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 13px; color: #333; }
+  .zsc-new-search-box .zsc-hint { font-size: 9px; color: #e1251b; border: 1px solid #f3b3ae; border-radius: 3px; padding: 0 3px; }
+  .zsc-new-search-btn { background: #e1251b; color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+
+  .zsc-sub-tabs { display: flex; gap: 18px; padding: 0 12px 10px; font-size: 13px; color: #9a9a9a; overflow-x: auto; scrollbar-width: none; }
+  .zsc-sub-tabs::-webkit-scrollbar { display: none; }
+  .zsc-sub-tab.active { color: #ff3b47; font-weight: 700; }
+
+  .zsc-flow { columns: 2; column-gap: 8px; padding: 0 10px 12px; }
+  .zsc-item { break-inside: avoid; background: #151515; border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .zsc-item-img { height: 150px; position: relative; }
+  .zsc-item-img.tall { height: 200px; }
+  .zsc-item-img i {
+    position: absolute; left: 6px; top: 6px; font-style: normal; font-size: 9px;
+    background: rgba(0,0,0,.4); color: #fff; border-radius: 3px; padding: 1px 4px;
+  }
+  .zsc-item-body { padding: 8px 9px 10px; }
+  .zsc-item-name { font-size: 12px; line-height: 1.5; color: #e4e4e4; }
+  .zsc-item-price { margin-top: 6px; font-size: 14px; color: #ff2c3c; font-weight: 800; }
+  .zsc-item-price small { font-size: 10px; font-weight: 400; color: #9a9a9a; margin-left: 3px; }
+  .zsc-plus {
+    position: absolute; right: 8px; bottom: 8px; width: 20px; height: 20px;
+    border-radius: 50%; background: #2a2a2a; color: #eee; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+  }
+
+  /* ============ 底部导航（两种实现共用结构） ============ */
   .zsc-tabbar {
-    position: absolute;   /* 相对手机外壳固定到底部（模拟 App 的 fixed 下导航） */
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;          /* 自适应容器宽度 */
-    background: #fff;
-    border-top: 1px solid #e6e6e6;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    display: flex; align-items: center; justify-content: space-around;
+    background: rgba(12,12,12,.98); border-top: 1px solid #242424;
+    padding: 8px 4px 12px; position: sticky; bottom: 0;
   }
-  .zsc-tabbar-list {
-    display: flex;        /* flex 均分：项数/宽度变化时自动自适应 */
-    width: 100%;
-  }
-  .zsc-tabbar-item {
-    flex: 1;              /* 每项等宽，随容器宽度自适应 */
-    text-align: center;
-    padding: 6px 0 4px;
-    color: #666;
-    cursor: pointer;
-  }
-  .zsc-tabbar-item .zsc-tab-text {
-    display: block;
-    font-size: 12px;
-    line-height: 1.6;
+  .zsc-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #8a8a8a; position: relative; }
+  .zsc-tab .zsc-ico { font-size: 21px; line-height: 1; }
+  .zsc-tab svg { width: 21px; height: 21px; fill: currentColor; }
+  .zsc-tab-name { font-size: 10px; }
+  .zsc-tab.active { color: #ff2c3c; }
+  .zsc-tab .zsc-badge {
+    position: absolute; top: -3px; right: -10px; min-width: 14px; height: 14px;
+    border-radius: 999px; background: #e1251b; color: #fff; font-size: 9px;
+    display: flex; align-items: center; justify-content: center; padding: 0 3px;
   }
 
-  /* ---- CSS 修饰图标：默认大小与颜色 ---- */
-  .zsc-tabbar .iconfont {
-    font-size: 22px;      /* 修改字体图标大小 */
-    line-height: 1.2;
-    color: #666;          /* 修改字体图标颜色 */
+  /* ============ 说明 ============ */
+  .zsc-note {
+    max-width: 900px; margin: 0 auto 40px; padding: 14px 18px; font-size: 12px;
+    color: #9a9a9a; line-height: 2; border-top: 1px solid #1e1e1e;
   }
-  .zsc-tabbar .zsc-svg-icon {
-    width: 22px;          /* 修改 SVG 图标大小 */
-    height: 22px;
-    fill: currentColor;   /* SVG 跟随文字颜色 */
-    vertical-align: top;
-  }
-
-  /* ---- 选中态：京东红 ---- */
-  .zsc-tabbar-item.active { color: #e1251b; }
-  .zsc-tabbar-item.active .iconfont { color: #e1251b; font-size: 24px; }
-  .zsc-tabbar-item.active .zsc-tab-text { font-weight: 700; }
-
-  /* ---- 购物车角标 ---- */
-  .zsc-tabbar-badge-wrap {
-    position: relative;
-    display: inline-block;
-  }
-  .zsc-tabbar-badge {
-    position: absolute;
-    top: -4px;
-    right: -12px;
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    background: #e1251b;
-    color: #fff;
-    font-size: 10px;
-    line-height: 16px;
-    border-radius: 8px;
-  }
-
-  /* 窄视口自适应：两台手机堆叠，导航宽度随屏宽变化 */
-  @media (max-width: 860px) {
-    .zsc-phones { gap: 12px; padding: 0 8px 20px; }
-    .zsc-phone { max-width: 100%; height: 640px; border-radius: 0; }
-  }
+  .zsc-note b { color: #d8d8d8; }
 </style>
 </head>
 <body>
 
-<!-- SVG 雪碧图（方案二使用）：symbol + use，fill=currentColor -->
+<!-- SVG 雪碧图：方案二使用，fill=currentColor 可随父级文字颜色改变 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="icon-zsc-shouye" viewBox="0 0 1024 1024">
-    <path fill-rule="evenodd" d="M96,456 L928,456 L512,88 Z M192,456 L192,872 L832,872 L832,456 Z M448,872 L448,616 L576,616 L576,872 Z"/>
+  <symbol id="icon-zsc-shouye" viewBox="0 0 24 24">
+    <path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/>
   </symbol>
-  <symbol id="icon-zsc-fenlei" viewBox="0 0 1024 1024">
-    <path d="M128,128 h360 v360 h-360 Z M536,128 h360 v360 h-360 Z M128,536 h360 v360 h-360 Z M536,536 h360 v360 h-360 Z"/>
+  <symbol id="icon-zsc-guobu" viewBox="0 0 24 24">
+    <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/>
   </symbol>
-  <symbol id="icon-zsc-guangguang" viewBox="0 0 1024 1024">
-    <path fill-rule="evenodd" d="M112,512 a400,400 0 1,0 800,0 a400,400 0 1,0 -800,0 Z M192,512 a320,320 0 1,0 640,0 a320,320 0 1,0 -640,0 Z M512,292 L632,512 L512,732 L392,512 Z"/>
+  <symbol id="icon-zsc-xiaoxi" viewBox="0 0 24 24">
+    <path d="M4 4h16v12H7l-3 3z"/>
   </symbol>
-  <symbol id="icon-zsc-gouwuche" viewBox="0 0 1024 1024">
-    <path fill-rule="evenodd" d="M80,120 h144 v56 h-144 Z M200,168 h80 v56 h-80 Z M256,224 L928,224 L816,624 L368,624 Z M370,804 a70,70 0 1,0 140,0 a70,70 0 1,0 -140,0 Z M650,804 a70,70 0 1,0 140,0 a70,70 0 1,0 -140,0 Z"/>
+  <symbol id="icon-zsc-gouwuche" viewBox="0 0 24 24">
+    <path d="M7 4h2l1 2h6l3 9H8L6 6H3V4zm2 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/>
   </symbol>
-  <symbol id="icon-zsc-wode" viewBox="0 0 1024 1024">
-    <path fill-rule="evenodd" d="M352,384 a160,160 0 1,0 320,0 a160,160 0 1,0 -320,0 Z M192,928 L832,928 L832,792 Q512,544 192,792 Z"/>
+  <symbol id="icon-zsc-wode" viewBox="0 0 24 24">
+    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5"/>
   </symbol>
 </svg>
 
-<h1 class="zsc-page-title">京东移动端下导航 · 图像解决方案</h1>
-<p class="zsc-page-sub">23001010601 邹思成 ｜ 方案一：iconfont 字体图标　方案二：SVG 雪碧图　｜ 下导航自适应宽度 + 底部固定</p>
+<header class="zsc-head">
+  <h1>手机端底部导航 · 图像解决方案</h1>
+  <p>23001010601 邹思成 ｜ 方案一：iconfont 字体图标（@font-face + 伪元素）　方案二：SVG symbol 雪碧图（symbol + use + currentColor）</p>
+  <p>两台手机样机均按手机端京东截图还原，宽度 390px，自适应缩放。</p>
+</header>
 
-<div class="zsc-phones">
+<main class="zsc-phones">
 
-  <!-- ============ 方案一：字体图标版下导航 ============ -->
-  <div>
-    <div class="zsc-plan-title">方案一 · <span>iconfont 字体图标</span>（@font-face + 伪元素）</div>
+  <!-- ================= 方案一：iconfont ================= -->
+  <section class="zsc-phone-wrap">
+    <div class="zsc-plan-title">方案一 · <b>iconfont 字体图标</b>（我的页）</div>
     <div class="zsc-phone">
-      <div class="zsc-phone-body">
-        <div class="zsc-m-header">
-          <div class="zsc-m-search">🔍 微单相机 车载手机支架</div>
+      <div class="zsc-status"><span>14:54</span><span>5G ▮▮ 55</span></div>
+
+      <!-- 用户信息 -->
+      <div class="zsc-me-top">
+        <div class="zsc-avatar"></div>
+        <div class="zsc-me-info">
+          <div class="zsc-me-name">u_6w8dyd77g…</div>
+          <span class="zsc-me-chip">银牌会员</span>
         </div>
-        <div class="zsc-m-banner">京东 11.11 爆款直降</div>
-        <div class="zsc-m-goods">
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g1"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">海尔冰箱京选官方旗舰 风冷无霜双门</div>
-              <div class="zsc-m-good-price">¥1299</div>
-            </div>
+        <div class="zsc-student">
+          <b>学生会员 ➜</b>
+          <span>教育优惠省500</span>
+        </div>
+      </div>
+
+      <!-- 资产 -->
+      <div class="zsc-me-stats">
+        <div class="zsc-me-stat"><b>32</b><span>优惠券</span></div>
+        <div class="zsc-me-stat"><b>10</b><span>京豆</span></div>
+        <div class="zsc-me-stat"><b>¥3000</b><span>白条取现</span></div>
+        <div class="zsc-me-stat"><b>¥888</b><span>红包</span></div>
+        <div class="zsc-me-stat"><b>22</b><span>秒送外卖</span></div>
+      </div>
+
+      <div class="zsc-daily">
+        <span>🔴 每日必领　<em>签到得京豆，上限 66 京豆！</em></span>
+        <button>去领取</button>
+      </div>
+
+      <div class="zsc-me-row">
+        <span>足迹<b>112</b></span>
+        <span>收藏<b>0</b></span>
+        <span>关注<b>0</b></span>
+        <span>种草</span>
+        <span>发现</span>
+      </div>
+
+      <!-- 我的订单 -->
+      <div class="zsc-orders">
+        <div><span class="zsc-order-ico">▭</span><div class="zsc-order-name">待付款</div></div>
+        <div><span class="zsc-order-ico">▤</span><div class="zsc-order-name">待收货</div></div>
+        <div><span class="zsc-order-ico">▥</span><div class="zsc-order-name">待使用</div></div>
+        <div><span class="zsc-order-ico">☆<i class="zsc-order-badge">40</i></span><div class="zsc-order-name">待评价</div></div>
+        <div><span class="zsc-order-ico">⟳</span><div class="zsc-order-name">退换售后</div></div>
+        <div><span class="zsc-order-ico">≡</span><div class="zsc-order-name">全部</div></div>
+      </div>
+
+      <!-- 三列服务 -->
+      <div class="zsc-three">
+        <div class="zsc-tile">
+          <h3>钱包 ›</h3>
+          <ul>
+            <li>领 13.17 元余额</li>
+            <li><span class="zsc-tile-tag">1个红包 待领</span></li>
+            <li>白条</li>
+            <li>1000 金条借款</li>
+          </ul>
+        </div>
+        <div class="zsc-tile">
+          <h3>京东服务 ›</h3>
+          <ul>
+            <li>缴水电费 立减5元</li>
+            <li><span class="zsc-tile-tag">电费5元 低价</span></li>
+            <li>京东快递</li>
+            <li>京东互医</li>
+          </ul>
+        </div>
+        <div class="zsc-tile">
+          <h3>互动游戏 ›</h3>
+          <ul>
+            <li>今日待抽取50京豆</li>
+            <li>50京豆 累计签到抽</li>
+            <li>刮卡领京豆</li>
+            <li>赚红包</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="zsc-me-cards">
+        <div class="zsc-me-card" style="background:linear-gradient(135deg,#4a2a1a,#7a3f22)"><span>外卖口味如何？</span></div>
+        <div class="zsc-me-card" style="background:linear-gradient(135deg,#243a52,#37567a)"><span>苹果醋 0 添加</span></div>
+      </div>
+
+      <!-- 底部导航：iconfont 字体图标 -->
+      <nav class="zsc-tabbar">
+        <a class="zsc-tab active" href="#">
+          <i class="iconfont icon-zsc-shouye zsc-ico"></i>
+          <span class="zsc-tab-name">首页</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <i class="iconfont icon-zsc-fenlei zsc-ico"></i>
+          <span class="zsc-tab-name">国补</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <i class="iconfont icon-zsc-guangguang zsc-ico"></i>
+          <span class="zsc-tab-name">消息</span>
+          <span class="zsc-badge">1</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <i class="iconfont icon-zsc-gouwuche zsc-ico"></i>
+          <span class="zsc-tab-name">购物车</span>
+          <span class="zsc-badge">7</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <i class="iconfont icon-zsc-wode zsc-ico"></i>
+          <span class="zsc-tab-name">我的</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 方案二：SVG ================= -->
+  <section class="zsc-phone-wrap">
+    <div class="zsc-plan-title">方案二 · <b>SVG 雪碧图</b>（symbol + use + currentColor · 新品页）</div>
+    <div class="zsc-phone">
+      <div class="zsc-status"><span>14:56</span><span>5G ▮▮ 54</span></div>
+
+      <div class="zsc-new-tabs">
+        <a class="zsc-new-tab" href="#">特价</a>
+        <a class="zsc-new-tab" href="#">首页</a>
+        <a class="zsc-new-tab" href="#">秒送<i>外卖</i></a>
+        <a class="zsc-new-tab active" href="#">新品</a>
+      </div>
+
+      <div class="zsc-new-search">
+        <div class="zsc-new-search-box">
+          <span class="zsc-hint">▣</span>
+          <input type="text" value="家常菜外卖" aria-label="搜索">
+          <span class="zsc-hint">新品</span>
+        </div>
+        <button class="zsc-new-search-btn">搜索</button>
+      </div>
+
+      <div class="zsc-sub-tabs">
+        <span class="zsc-sub-tab active">新品推荐</span>
+        <span class="zsc-sub-tab">新奇集市</span>
+        <span class="zsc-sub-tab">送礼新品</span>
+        <span class="zsc-sub-tab">PLUS</span>
+      </div>
+
+      <div class="zsc-flow">
+        <div class="zsc-item">
+          <div class="zsc-item-img tall" style="background:linear-gradient(135deg,#1c2a1c,#334a33)">
+            <i>包邮</i><span class="zsc-plus">+</span>
           </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g2"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">抽纸整箱批发 家用实惠装餐巾纸</div>
-              <div class="zsc-m-good-price">¥12.9</div>
-            </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">鲁雅尔美式座山雕大毛领条绒加厚外套</div>
+            <div class="zsc-item-price">¥129<small>包邮</small></div>
           </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g3"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">秋冬新品男装 加绒连帽卫衣外套</div>
-              <div class="zsc-m-good-price">¥99</div>
-            </div>
+        </div>
+
+        <div class="zsc-item">
+          <div class="zsc-item-img" style="background:linear-gradient(135deg,#2b2214,#4a3a22)">
+            <i>新品</i><span class="zsc-plus">+</span>
           </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g4"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">贵州茅台 53度 酱香型白酒 500ml</div>
-              <div class="zsc-m-good-price">¥2599</div>
-            </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">迪士尼正品公主玫瑰之约礼盒</div>
+            <div class="zsc-item-price">¥229<small>包邮</small></div>
+          </div>
+        </div>
+
+        <div class="zsc-item">
+          <div class="zsc-item-img" style="background:linear-gradient(135deg,#141c2b,#22344a)">
+            <i>直播</i><span class="zsc-plus">+</span>
+          </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">灿图解构三条杠夹克羽绒棉 加绒加厚</div>
+            <div class="zsc-item-price">¥89<small>闪电换洗</small></div>
+          </div>
+        </div>
+
+        <div class="zsc-item">
+          <div class="zsc-item-img tall" style="background:linear-gradient(135deg,#2a2410,#4a3f1a)">
+            <i>直播优化</i><span class="zsc-plus">+</span>
+          </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">华硕 AMD R7 9800X3D 电竞主机</div>
+            <div class="zsc-item-price">¥5999<small>7天无理由</small></div>
+          </div>
+        </div>
+
+        <div class="zsc-item">
+          <div class="zsc-item-img" style="background:linear-gradient(135deg,#33230f,#5a4018)">
+            <i>限时</i><span class="zsc-plus">+</span>
+          </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">金至福 999.9 足金金条 投资收藏</div>
+            <div class="zsc-item-price">¥999.9<small>足金</small></div>
+          </div>
+        </div>
+
+        <div class="zsc-item">
+          <div class="zsc-item-img" style="background:linear-gradient(135deg,#2b1a1a,#4a2a2a)">
+            <i>新品</i><span class="zsc-plus">+</span>
+          </div>
+          <div class="zsc-item-body">
+            <div class="zsc-item-name">安踏 厚暖舒适 聚热防寒 羽绒服</div>
+            <div class="zsc-item-price">¥399<small>包邮</small></div>
           </div>
         </div>
       </div>
 
-      <!-- 下导航：字体图标实现（HTML 中用 i.iconfont 表示字体图标） -->
+      <!-- 底部导航：SVG symbol 雪碧图 -->
       <nav class="zsc-tabbar">
-        <ul class="zsc-tabbar-list">
-          <li class="zsc-tabbar-item active">
-            <i class="iconfont icon-zsc-shouye"></i>
-            <span class="zsc-tab-text">首页</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <i class="iconfont icon-zsc-fenlei"></i>
-            <span class="zsc-tab-text">分类</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <i class="iconfont icon-zsc-guangguang"></i>
-            <span class="zsc-tab-text">逛逛</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <span class="zsc-tabbar-badge-wrap">
-              <i class="iconfont icon-zsc-gouwuche"></i>
-              <span class="zsc-tabbar-badge">3</span>
-            </span>
-            <span class="zsc-tab-text">购物车</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <i class="iconfont icon-zsc-wode"></i>
-            <span class="zsc-tab-text">我的</span>
-          </li>
-        </ul>
+        <a class="zsc-tab" href="#">
+          <svg><use href="#icon-zsc-shouye"></use></svg>
+          <span class="zsc-tab-name">首页</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <svg><use href="#icon-zsc-guobu"></use></svg>
+          <span class="zsc-tab-name">国补</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <svg><use href="#icon-zsc-xiaoxi"></use></svg>
+          <span class="zsc-tab-name">消息</span>
+          <span class="zsc-badge">1</span>
+        </a>
+        <a class="zsc-tab" href="#">
+          <svg><use href="#icon-zsc-gouwuche"></use></svg>
+          <span class="zsc-tab-name">购物车</span>
+          <span class="zsc-badge">7</span>
+        </a>
+        <a class="zsc-tab active" href="#">
+          <svg><use href="#icon-zsc-wode"></use></svg>
+          <span class="zsc-tab-name">我的</span>
+        </a>
       </nav>
     </div>
-  </div>
+  </section>
+</main>
 
-  <!-- ============ 方案二：SVG 版下导航 ============ -->
-  <div>
-    <div class="zsc-plan-title">方案二 · <span>SVG 雪碧图</span>（symbol + use + currentColor）</div>
-    <div class="zsc-phone">
-      <div class="zsc-phone-body">
-        <div class="zsc-m-header">
-          <div class="zsc-m-search">🔍 大牌特卖低至6折</div>
-        </div>
-        <div class="zsc-m-banner b2">京东秒杀 整点开抢</div>
-        <div class="zsc-m-goods">
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g4"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">胶带办公用品 高透明加厚封箱胶带</div>
-              <div class="zsc-m-good-price">¥10.89</div>
-            </div>
-          </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g3"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">阿迪达斯 秋冬新款运动跑步鞋</div>
-              <div class="zsc-m-good-price">¥299</div>
-            </div>
-          </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g2"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">保温杯 316不锈钢大容量水杯</div>
-              <div class="zsc-m-good-price">¥49.9</div>
-            </div>
-          </div>
-          <div class="zsc-m-good">
-            <div class="zsc-m-good-img g1"></div>
-            <div class="zsc-m-good-info">
-              <div class="zsc-m-good-name">养生壶 全自动多功能煮茶器</div>
-              <div class="zsc-m-good-price">¥89</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 下导航：SVG 实现（svg + use 引用雪碧图 symbol） -->
-      <nav class="zsc-tabbar">
-        <ul class="zsc-tabbar-list">
-          <li class="zsc-tabbar-item active">
-            <svg class="zsc-svg-icon"><use href="#icon-zsc-shouye"></use></svg>
-            <span class="zsc-tab-text">首页</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <svg class="zsc-svg-icon"><use href="#icon-zsc-fenlei"></use></svg>
-            <span class="zsc-tab-text">分类</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <svg class="zsc-svg-icon"><use href="#icon-zsc-guangguang"></use></svg>
-            <span class="zsc-tab-text">逛逛</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <span class="zsc-tabbar-badge-wrap">
-              <svg class="zsc-svg-icon"><use href="#icon-zsc-gouwuche"></use></svg>
-              <span class="zsc-tabbar-badge">3</span>
-            </span>
-            <span class="zsc-tab-text">购物车</span>
-          </li>
-          <li class="zsc-tabbar-item">
-            <svg class="zsc-svg-icon"><use href="#icon-zsc-wode"></use></svg>
-            <span class="zsc-tab-text">我的</span>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
+<div class="zsc-note">
+  <b>技术说明：</b>方案一用 @font-face 加载 iconfont.ttf，图标是字体字形，用 :before 伪元素插入，颜色由 color 控制，单文件体积小但需要额外字体请求；方案二把 5 个图标写成 SVG symbol 雪碧图，用 &lt;use&gt; 引用，矢量无损、支持 currentColor 跟随文字颜色高亮，且不需要字体文件。
 </div>
 
 </body>

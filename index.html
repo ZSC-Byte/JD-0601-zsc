@@ -44,7 +44,7 @@
     background: linear-gradient(135deg, #fdf1f0, #fde8e6);
     display: flex; align-items: center; justify-content: center;
   }
-  .zsc-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .zsc-card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .zsc-card-thumb .zsc-fallback {
     font-size: 34px; font-weight: 800; color: #e1251b; opacity: .55; letter-spacing: 2px;
   }
@@ -101,30 +101,31 @@
     <div class="zsc-cards">
       <a class="zsc-card" href="index1.html">
         <div class="zsc-card-thumb">
-          <img src="assets/impl_topnav_floor.jpg" alt="京东网页元素设计预览"
+          <img src="assets/zsc_mobile_index1.png" alt="京东手机端首页还原预览"
                onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
           <div class="zsc-fallback" style="display:none">JD 元素</div>
         </div>
         <div class="zsc-card-body">
           <span class="zsc-card-no">PROJECT 01</span>
-          <div class="zsc-card-name">京东网页元素设计</div>
-          <div class="zsc-card-desc">还原京东首页三个典型网页元素：顶部导航栏（logo + 搜索 + 快捷菜单）、商品列表卡片网格、楼层分类（左分类导航 + 右内容区）。</div>
-          <div class="zsc-card-tags"><em>HTML5 语义化</em><em>CSS3 Flex</em><em>CSS Grid</em></div>
+          <div class="zsc-card-name">京东手机端首页还原</div>
+          <div class="zsc-card-desc">按手机端京东截图还原：顶部频道栏、搜索框、频道导航、快捷入口、国家补贴/品质生活/直播等卡片、双列商品瀑布流、底部导航。</div>
+          <div class="zsc-card-tags"><em>移动端优先</em><em>CSS Flex</em><em>CSS Columns</em></div>
           <div class="zsc-card-go">查看页面 →</div>
         </div>
       </a>
 
       <a class="zsc-card" href="index2.html">
         <div class="zsc-card-thumb">
-          <img src="assets/impl_nav_bottom.png" alt="图像解决方案预览"
+          <img src="assets/zsc_mobile_index2.png" alt="手机端下导航两种图像方案预览"
+               style="object-position: center 32%"
                onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
           <div class="zsc-fallback" style="display:none">JD 图标</div>
         </div>
         <div class="zsc-card-body">
           <span class="zsc-card-no">PROJECT 02</span>
-          <div class="zsc-card-name">图像解决方案</div>
-          <div class="zsc-card-desc">用两种图像技术实现京东 App 底部导航：方案一 iconfont 字体图标（@font-face + 伪元素），方案二 SVG symbol 雪碧图（currentColor 变色），支持自适应与选中态。</div>
-          <div class="zsc-card-tags"><em>iconfont</em><em>SVG Sprite</em><em>响应式</em></div>
+          <div class="zsc-card-name">手机端下导航图像方案</div>
+          <div class="zsc-card-desc">两台手机样机还原京东“我的”页与“新品”页：方案一 iconfont 字体图标（@font-face + 伪元素），方案二 SVG symbol 雪碧图（currentColor 变色），均含角标与选中态。</div>
+          <div class="zsc-card-tags"><em>iconfont</em><em>SVG Sprite</em><em>移动端自适应</em></div>
           <div class="zsc-card-go">查看页面 →</div>
         </div>
       </a>

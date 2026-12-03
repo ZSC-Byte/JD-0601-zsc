@@ -1,649 +1,436 @@
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  元素还原：京东 App 手机端首页（深色模式）
+  参照原图：手机端京东首页截图（搜索栏 / 频道导航 / 快捷入口 / 补贴卡片 / 双列商品流 / 底部导航）
+-->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>京东网页元素设计 - 邹思成 23001010601</title>
-<!--
-  项目：京东网页元素设计
-  学号：23001010601  姓名：邹思成  班级：计算机23006班
-  说明：选取京东首页三个典型网页元素进行还原
-    元素1：顶部导航栏（logo + 搜索 + 快捷菜单）
-    元素2：商品列表卡片网格
-    元素3：楼层分类（一左一右：左侧分类导航 + 右侧内容区）
-  技术：HTML5 语义化 + CSS3（flex / grid），全局公共 CSS，以 class 选择器为主
--->
+<title>京东手机端首页还原 - 邹思成 23001010601</title>
 <style>
-  /* ============ 全局公共 CSS（zsc 命名空间，含姓名缩写）============ */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-    background: #f4f4f4;
-    color: #333;
-    font-size: 12px;
+    font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #000; color: #f2f2f2; font-size: 13px;
   }
-  a { text-decoration: none; color: #333; }
-  a:hover { color: #e1251b; }
+  a { text-decoration: none; color: inherit; }
   ul, ol { list-style: none; }
-  img { display: block; max-width: 100%; }
 
-  .zsc-container {
-    max-width: 1190px;
-    margin: 0 auto;
-    background: #fff;
-  }
-
-  /* 元素说明标题（仅用于区分三个元素，非京东原版） */
-  .zsc-elem-title {
-    background: #e1251b;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 10px 20px;
-    margin-top: 20px;
+  /* 手机画布：宽屏居中显示，窄屏铺满 */
+  .zsc-app {
+    max-width: 430px; margin: 0 auto; min-height: 100vh;
+    background: #0b0b0b; position: relative; padding-bottom: 62px;
   }
 
-  /* ============ 元素1：顶部导航栏 ============ */
-  .zsc-topbar {
-    background: #f2f2f2;
-    border-bottom: 1px solid #e3e3e3;
-    font-size: 12px;
-    color: #999;
+  /* ============ 顶部频道栏 ============ */
+  .zsc-top {
+    display: flex; align-items: center; gap: 4px;
+    padding: 12px 10px 8px; position: sticky; top: 0; z-index: 20;
+    background: #0b0b0b;
   }
-  .zsc-topbar-inner {
-    max-width: 1190px;
-    margin: 0 auto;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 10px;
+  .zsc-top-tabs { display: flex; align-items: center; gap: 16px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .zsc-top-tabs::-webkit-scrollbar { display: none; }
+  .zsc-top-tab { font-size: 16px; color: #bdbdbd; white-space: nowrap; }
+  .zsc-top-tab.active { color: #fff; font-weight: 700; font-size: 18px; }
+  .zsc-top-tab .zsc-tag {
+    font-size: 9px; vertical-align: top; margin-left: 1px;
+    background: #123f25; color: #35d07f; border-radius: 3px; padding: 1px 3px;
   }
-  .zsc-topbar-left, .zsc-topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .zsc-topbar a { color: #999; }
-  .zsc-topbar a:hover { color: #e1251b; }
-  .zsc-topbar .sep { color: #ccc; }
+  .zsc-top-icons { display: flex; gap: 12px; color: #ddd; font-size: 17px; }
 
-  .zsc-header {
-    background: #fff;
-  }
-  .zsc-header-inner {
-    max-width: 1190px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    padding: 20px 10px;
-    gap: 30px;
-  }
-  .zsc-logo {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-  }
-  .zsc-logo svg { width: 42px; height: 42px; }
-  .zsc-logo-text {
-    font-size: 28px;
-    font-weight: 800;
-    color: #e1251b;
-    letter-spacing: -1px;
-  }
-
+  /* ============ 搜索区 ============ */
   .zsc-search {
-    flex: 1;
-    max-width: 550px;
+    display: flex; align-items: center; gap: 8px; padding: 0 10px 10px;
   }
-  .zsc-search-form {
-    display: flex;
-    height: 36px;
-    border: 2px solid #e1251b;
-    border-radius: 2px;
-    overflow: hidden;
+  .zsc-search-box {
+    flex: 1; display: flex; align-items: center; gap: 6px;
+    background: #fff; border-radius: 999px; padding: 7px 12px;
+    border: 1.5px solid #e1251b;
   }
-  .zsc-search-cate {
-    width: 80px;
-    border: none;
-    background: #f7f7f7;
-    text-align: center;
-    font-size: 13px;
-    color: #666;
-    outline: none;
-    cursor: pointer;
+  .zsc-search-icon { color: #e1251b; font-size: 13px; }
+  .zsc-search-box input {
+    flex: 1; border: 0; outline: 0; font-size: 13px; color: #333; background: transparent;
   }
-  .zsc-search-input {
-    flex: 1;
-    border: none;
-    outline: none;
-    padding: 0 10px;
-    font-size: 13px;
-  }
+  .zsc-search-ai { color: #666; font-size: 12px; white-space: nowrap; }
   .zsc-search-btn {
-    width: 80px;
-    border: none;
-    background: #e1251b;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .zsc-search-btn:hover { background: #c81623; }
-  .zsc-hotwords {
-    margin-top: 8px;
-    display: flex;
-    gap: 12px;
-    font-size: 12px;
-    color: #999;
-  }
-  .zsc-hotwords a { color: #999; }
-  .zsc-hotwords a:hover { color: #e1251b; }
-
-  .zsc-ai-btn {
-    flex: none;
-    height: 36px;
-    padding: 0 18px;
-    background: linear-gradient(135deg, #ff6b9d, #c448ff);
-    color: #fff;
-    border: none;
-    border-radius: 18px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    background: #e1251b; color: #fff; border: 0; border-radius: 999px;
+    font-size: 13px; padding: 7px 14px; font-weight: 600;
   }
 
-  /* ============ 元素3：楼层分类（一左一右）============ */
-  .zsc-floor {
-    display: flex;
-    gap: 10px;
-    padding: 10px;
-    background: #fff;
+  /* ============ 频道导航 ============ */
+  .zsc-channels {
+    display: flex; gap: 20px; padding: 0 12px 12px; overflow-x: auto; scrollbar-width: none;
   }
-  .zsc-floor-left {
-    width: 190px;
-    flex: none;
-    background: #fff;
-    border: 1px solid #eee;
-  }
-  .zsc-cate-list li {
-    padding: 6px 12px;
-    font-size: 13px;
-    color: #333;
-    border-bottom: 1px solid #f5f5f5;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .zsc-cate-list li:hover {
-    background: #f7f7f7;
-    color: #e1251b;
-  }
-  .zsc-cate-list .zsc-cate-icon {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    background: #e1251b;
-    color: #fff;
-    border-radius: 3px;
-    text-align: center;
-    line-height: 16px;
-    font-size: 10px;
-    flex: none;
-  }
+  .zsc-channels::-webkit-scrollbar { display: none; }
+  .zsc-channel { font-size: 14px; color: #a8a8a8; white-space: nowrap; padding-bottom: 4px; }
+  .zsc-channel.active { color: #fff; font-weight: 700; border-bottom: 2px solid #e1251b; }
 
-  .zsc-floor-right {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 10px;
+  /* ============ 快捷入口 ============ */
+  .zsc-quick {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px;
+    padding: 12px 10px 16px;
   }
+  .zsc-quick-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .zsc-quick-icon {
+    width: 42px; height: 42px; border-radius: 12px; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .zsc-quick-name { font-size: 11.5px; color: #cfcfcf; }
+  .zsc-g1 { background: linear-gradient(135deg,#ff5a36,#e1251b); }
+  .zsc-g2 { background: linear-gradient(135deg,#ffb02e,#ff7a00); }
+  .zsc-g3 { background: linear-gradient(135deg,#3a8dff,#1c6bff); }
+  .zsc-g4 { background: linear-gradient(135deg,#35d07f,#0e9f60); }
+  .zsc-g5 { background: linear-gradient(135deg,#a066ff,#6f2bff); }
+  .zsc-g6 { background: linear-gradient(135deg,#ff6fae,#e1256b); }
+  .zsc-g7 { background: linear-gradient(135deg,#39c3d6,#0a91a8); }
+  .zsc-g8 { background: linear-gradient(135deg,#ff8b3d,#e05a00); }
+
+  /* ============ 双列卡片区 ============ */
+  .zsc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 10px 8px; }
+  .zsc-card {
+    background: #151515; border-radius: 12px; padding: 10px; overflow: hidden;
+  }
+  .zsc-card-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .zsc-card-title em { font-style: normal; font-size: 10px; color: #ff7a45; margin-left: 4px; }
+  .zsc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .zsc-thumb {
+    border-radius: 8px; height: 74px; position: relative; overflow: hidden;
+  }
+  .zsc-thumb::after {
+    content: attr(data-tag); position: absolute; left: 4px; top: 4px;
+    font-size: 9px; color: #fff; background: rgba(0,0,0,.35);
+    border-radius: 3px; padding: 1px 4px; backdrop-filter: blur(2px);
+  }
+  .zsc-thumb-b { height: 92px; }
+  .zsc-price { font-size: 12px; color: #ff2c3c; font-weight: 700; margin-top: 4px; }
+  .zsc-price s { color: #7a7a7a; font-weight: 400; font-size: 10.5px; margin-left: 4px; }
+  .zsc-mini-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; }
+  .zsc-mini { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #cfcfcf; }
+  .zsc-mini-dot { width: 18px; height: 18px; border-radius: 5px; flex: none; }
+  .zsc-live-tag {
+    display: inline-flex; align-items: center; gap: 3px; font-size: 10px;
+    color: #fff; background: #e1251b; border-radius: 3px; padding: 1px 4px; margin-left: 4px;
+  }
+  .zsc-coupon {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(90deg,#2a1414,#1a1a1a); border-radius: 8px;
+    padding: 8px 10px; margin-top: 6px;
+  }
+  .zsc-coupon-num { font-size: 18px; color: #ff2c3c; font-weight: 800; }
+  .zsc-coupon-num small { font-size: 10px; font-weight: 400; }
+  .zsc-coupon-text { font-size: 11px; color: #cfcfcf; line-height: 1.5; }
+
+  /* 大图 banner */
   .zsc-banner {
-    grid-column: 1 / 2;
-    grid-row: 1 / 3;
-    background: linear-gradient(135deg, #1e88e5, #42a5f5);
-    border-radius: 4px;
-    color: #fff;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 280px;
+    margin: 0 10px 10px; height: 150px; border-radius: 12px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg,#3a2a1a,#5c3a1e 55%,#2a1a12);
   }
-  .zsc-banner h3 { font-size: 22px; margin-bottom: 10px; }
-  .zsc-banner p { font-size: 14px; opacity: 0.9; }
-  .zsc-banner .zsc-banner-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.25);
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 12px;
-    margin-bottom: 16px;
-    align-self: flex-start;
+  .zsc-banner::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 78% 42%, rgba(255,196,120,.45), transparent 52%);
   }
-  .zsc-promo {
-    background: #fff7f7;
-    border: 1px solid #ffe0e0;
-    border-radius: 4px;
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .zsc-banner-info {
+    position: absolute; left: 12px; bottom: 12px; right: 12px;
   }
-  .zsc-promo-img {
-    width: 70px;
-    height: 70px;
-    border-radius: 4px;
-    flex: none;
+  .zsc-banner-tag {
+    display: inline-block; font-size: 10px; color: #ffd9a0;
+    border: 1px solid rgba(255,217,160,.5); border-radius: 4px; padding: 1px 5px;
   }
-  .zsc-img-1 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
-  .zsc-img-2 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
-  .zsc-img-3 { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
-  .zsc-img-4 { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
-  .zsc-img-5 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
-  .zsc-img-6 { background: linear-gradient(135deg, #d299c2, #fef9d7); }
-  .zsc-img-7 { background: linear-gradient(135deg, #89f7fe, #66a6ff); }
-  .zsc-img-8 { background: linear-gradient(135deg, #fddb92, #d1fdff); }
-  .zsc-img-9 { background: linear-gradient(135deg, #c471f5, #fa71cd); }
-  .zsc-img-10 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-  .zsc-promo-info .zsc-promo-title {
-    font-size: 13px;
-    color: #e1251b;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .zsc-promo-info .zsc-promo-price {
-    color: #e1251b;
-    font-size: 16px;
-    font-weight: 800;
-  }
-  .zsc-promo-info .zsc-promo-old {
-    color: #999;
-    text-decoration: line-through;
-    font-size: 12px;
-    margin-left: 6px;
-  }
+  .zsc-banner-name { font-size: 14px; font-weight: 700; margin-top: 6px; }
+  .zsc-banner-desc { font-size: 11px; color: #e8c9a4; margin-top: 4px; }
+  .zsc-banner-price { font-size: 17px; color: #ff5a3c; font-weight: 800; margin-top: 4px; }
+  .zsc-banner-price small { font-size: 10px; font-weight: 400; color: #bbb; }
 
-  .zsc-login-widget {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-    background: #fff;
-    border: 1px solid #eee;
-    border-radius: 4px;
-    padding: 14px;
-    text-align: center;
+  /* ============ 商品瀑布流 ============ */
+  .zsc-sec-title { font-size: 15px; font-weight: 700; padding: 6px 12px 10px; }
+  .zsc-waterfall { columns: 2; column-gap: 8px; padding: 0 10px 16px; }
+  .zsc-goods {
+    break-inside: avoid; background: #151515; border-radius: 10px;
+    overflow: hidden; margin-bottom: 8px;
   }
-  .zsc-login-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: #e1251b;
-    color: #fff;
-    margin: 0 auto 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
+  .zsc-goods-img { height: 150px; position: relative; }
+  .zsc-goods-img.tall { height: 190px; }
+  .zsc-goods-img span {
+    position: absolute; left: 6px; top: 6px; font-size: 9px; color: #fff;
+    background: rgba(0,0,0,.4); border-radius: 3px; padding: 1px 4px;
   }
-  .zsc-login-btn {
-    display: block;
-    width: 100%;
-    padding: 8px;
-    background: #e1251b;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 10px;
-  }
+  .zsc-goods-body { padding: 8px 9px 10px; }
+  .zsc-goods-name { font-size: 12px; line-height: 1.5; color: #e6e6e6; }
+  .zsc-goods-price { margin-top: 6px; font-size: 14px; color: #ff2c3c; font-weight: 800; }
+  .zsc-goods-price small { font-size: 10px; font-weight: 400; color: #9a9a9a; margin-left: 2px; }
+  .zsc-goods-sold { font-size: 10.5px; color: #8a8a8a; margin-top: 4px; }
 
-  /* ============ 元素2：商品列表卡片网格 ============ */
-  .zsc-product-section {
-    padding: 10px;
-    background: #fff;
+  /* ============ 底部导航 ============ */
+  .zsc-tabbar {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+    width: 100%; max-width: 430px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-around;
+    background: rgba(15,15,15,.96); border-top: 1px solid #262626;
+    padding: 8px 4px 10px; backdrop-filter: blur(8px);
   }
-  .zsc-section-tabs {
-    display: flex;
-    gap: 24px;
-    border-bottom: 2px solid #e1251b;
-    padding: 0 10px;
-    margin-bottom: 14px;
-  }
-  .zsc-section-tabs .zsc-tab {
-    padding: 10px 4px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #333;
-    cursor: pointer;
-  }
-  .zsc-section-tabs .zsc-tab.active {
-    color: #e1251b;
-  }
-
-  .zsc-product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-  }
-  .zsc-product-card {
-    border: 1px solid #eee;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #fff;
-    transition: box-shadow 0.2s;
-    cursor: pointer;
-  }
-  .zsc-product-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  }
-  .zsc-product-img {
-    width: 100%;
-    height: 160px;
-  }
-  .zsc-product-info {
-    padding: 10px;
-  }
-  .zsc-product-name {
-    font-size: 12px;
-    color: #333;
-    line-height: 1.4;
-    height: 34px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .zsc-product-price {
-    color: #e1251b;
-    font-size: 18px;
-    font-weight: 800;
-  }
-  .zsc-product-price small {
-    font-size: 12px;
-  }
-  .zsc-product-tag {
-    display: inline-block;
-    background: #e1251b;
-    color: #fff;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 2px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-
-  .zsc-recommend-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin: 20px 10px 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .zsc-recommend-title::before {
-    content: "";
-    width: 4px;
-    height: 16px;
-    background: #e1251b;
-    border-radius: 2px;
-  }
-  .zsc-recommend-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    padding: 0 10px 20px;
-  }
-  .zsc-recommend-card {
-    background: #fff;
-    border: 1px solid #eee;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .zsc-recommend-img {
-    width: 100%;
-    height: 200px;
-  }
-  .zsc-recommend-info {
-    padding: 10px;
-  }
-  .zsc-brand-tag {
-    display: inline-block;
-    background: #f5f5f5;
-    color: #666;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-  }
-  .zsc-recommend-price {
-    color: #e1251b;
-    font-size: 20px;
-    font-weight: 800;
-  }
-
-  /* 响应式：多视口测试 */
-  @media (max-width: 900px) {
-    .zsc-floor-right { grid-template-columns: 1fr; }
-    .zsc-banner { grid-column: 1; grid-row: auto; min-height: 160px; }
-    .zsc-login-widget { grid-column: 1; grid-row: auto; }
-    .zsc-product-grid, .zsc-recommend-grid { grid-template-columns: repeat(2, 1fr); }
+  .zsc-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #8a8a8a; position: relative; }
+  .zsc-tab svg { width: 22px; height: 22px; fill: currentColor; }
+  .zsc-tab-name { font-size: 10px; }
+  .zsc-tab.active { color: #ff2c3c; }
+  .zsc-badge {
+    position: absolute; top: -4px; right: -8px; min-width: 15px; height: 15px;
+    border-radius: 999px; background: #e1251b; color: #fff; font-size: 9px;
+    display: flex; align-items: center; justify-content: center; padding: 0 3px;
   }
 </style>
 </head>
 <body>
+<div class="zsc-app">
 
-<div class="zsc-container">
+  <!-- 顶部频道 -->
+  <div class="zsc-top">
+    <div class="zsc-top-tabs">
+      <a class="zsc-top-tab" href="#">特价</a>
+      <a class="zsc-top-tab active" href="#">首页</a>
+      <a class="zsc-top-tab" href="#">秒送<i class="zsc-tag">外卖</i></a>
+      <a class="zsc-top-tab" href="#">新品</a>
+    </div>
+    <div class="zsc-top-icons">
+      <span>⌕</span>
+      <span>▤</span>
+    </div>
+  </div>
 
-  <!-- ============ 元素1：顶部导航栏 ============ -->
-  <div class="zsc-elem-title">元素1 · 顶部导航栏（logo + 搜索 + 快捷菜单）</div>
+  <!-- 搜索 -->
+  <div class="zsc-search">
+    <div class="zsc-search-box">
+      <span class="zsc-search-icon">⌕</span>
+      <input type="text" placeholder="超意兴" aria-label="搜索">
+      <span class="zsc-search-ai">📷</span>
+    </div>
+    <button class="zsc-search-btn">搜索</button>
+  </div>
 
-  <!-- 顶部工具条 -->
-  <div class="zsc-topbar">
-    <div class="zsc-topbar-inner">
-      <div class="zsc-topbar-left">
-        <a href="#">中国大陆版</a>
-        <span class="sep">|</span>
-        <a href="#">你好，请登录</a>
-        <a href="#">免费注册</a>
-        <span class="sep">|</span>
-        <a href="#">切换企业版</a>
+  <!-- 频道导航 -->
+  <div class="zsc-channels">
+    <a class="zsc-channel" href="#">关注</a>
+    <a class="zsc-channel active" href="#">推荐</a>
+    <a class="zsc-channel" href="#">国家补贴</a>
+    <a class="zsc-channel" href="#">手机</a>
+    <a class="zsc-channel" href="#">医药健康</a>
+    <a class="zsc-channel" href="#">生鲜</a>
+    <a class="zsc-channel" href="#">分类</a>
+  </div>
+
+  <!-- 快捷入口 -->
+  <div class="zsc-quick">
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g1">⚡</span><span class="zsc-quick-name">秒杀</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g2">豆</span><span class="zsc-quick-name">领京豆</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g3">免</span><span class="zsc-quick-name">充免单</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g4">充</span><span class="zsc-quick-name">充值中心</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g5">✈</span><span class="zsc-quick-name">机票</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g6">药</span><span class="zsc-quick-name">看病买药</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g7">超</span><span class="zsc-quick-name">京东超市</span>
+    </a>
+    <a class="zsc-quick-item" href="#">
+      <span class="zsc-quick-icon zsc-g8">鲜</span><span class="zsc-quick-name">京东生鲜</span>
+    </a>
+  </div>
+
+  <!-- 补贴 + 品质生活 -->
+  <div class="zsc-grid2">
+    <div class="zsc-card">
+      <div class="zsc-card-title">国家补贴<em>超级补贴</em></div>
+      <div class="zsc-pair">
+        <div>
+          <div class="zsc-thumb" data-tag="补贴价" style="background:linear-gradient(135deg,#1d1d1d,#3a3a3a)"></div>
+          <div class="zsc-price">¥299<s>¥39.9</s></div>
+        </div>
+        <div>
+          <div class="zsc-thumb" data-tag="补贴价" style="background:linear-gradient(135deg,#2b2b2b,#4a4a4a)"></div>
+          <div class="zsc-price">¥39.9<s>¥299</s></div>
+        </div>
       </div>
-      <div class="zsc-topbar-right">
-        <a href="#">购物车</a>
-        <span class="sep">|</span>
-        <a href="#">我的订单</a>
-        <span class="sep">|</span>
-        <a href="#">我的京东</a>
-        <span class="sep">|</span>
-        <a href="#">企业采购</a>
-        <span class="sep">|</span>
-        <a href="#">网站导航</a>
+    </div>
+
+    <div class="zsc-card">
+      <div class="zsc-card-title">品质生活<em>大连</em></div>
+      <div class="zsc-mini-list">
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#1f7a4d"></span>自营秒送</div>
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#1b5fa8"></span>买药秒送</div>
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#b3761b"></span>外卖</div>
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#7a4bb5"></span>自提</div>
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#2b8a8a"></span>京东点评</div>
+        <div class="zsc-mini"><span class="zsc-mini-dot" style="background:#a83b3b"></span>京东服务</div>
+      </div>
+      <div class="zsc-coupon">
+        <div class="zsc-coupon-text">超级补贴<br>每日领取</div>
+        <div class="zsc-coupon-num">5<small>元</small></div>
       </div>
     </div>
   </div>
 
-  <!-- 主导航：logo + 搜索 + AI -->
-  <div class="zsc-header">
-    <div class="zsc-header-inner">
-      <div class="zsc-logo">
-        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#e1251b" d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-80 320h160c17.7 0 32 14.3 32 32s-14.3 32-32 32h-54l90 128h-70l-90-128h-36c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/>
-          <circle cx="420" cy="448" r="20" fill="#fff"/>
-          <circle cx="604" cy="448" r="20" fill="#fff"/>
-        </svg>
-        <span class="zsc-logo-text">京东</span>
-      </div>
-
-      <div class="zsc-search">
-        <div class="zsc-search-form">
-          <select class="zsc-search-cate">
-            <option>商品</option>
-            <option>店铺</option>
-          </select>
-          <input class="zsc-search-input" type="text" placeholder="微单相机 hdmi线 车载手机支架">
-          <button class="zsc-search-btn">搜索</button>
+  <!-- 9.9包邮 + 直播 -->
+  <div class="zsc-grid2">
+    <div class="zsc-card">
+      <div class="zsc-card-title">9.9包邮<em>买一送一</em></div>
+      <div class="zsc-pair">
+        <div>
+          <div class="zsc-thumb zsc-thumb-b" data-tag="包邮" style="background:linear-gradient(135deg,#6b4b2a,#a06a33)"></div>
+          <div class="zsc-price">¥15.1</div>
         </div>
-        <div class="zsc-hotwords">
-          <a href="#">大牌特卖低至6折</a>
-          <a href="#">防晒衣</a>
-          <a href="#">保温杯</a>
-          <a href="#">手抓饼</a>
-          <a href="#">烧水壶</a>
-          <a href="#">养生壶</a>
-        </div>
-      </div>
-
-      <button class="zsc-ai-btn">✨ 京言AI</button>
-    </div>
-  </div>
-
-  <!-- ============ 元素3：楼层分类（一左一右）============ -->
-  <div class="zsc-elem-title">元素3 · 楼层分类（一左一右：左侧分类导航 + 右侧内容）</div>
-
-  <div class="zsc-floor">
-    <!-- 左侧分类导航 -->
-    <div class="zsc-floor-left">
-      <ul class="zsc-cate-list">
-        <li><span class="zsc-cate-icon">家</span>家电家居</li>
-        <li><span class="zsc-cate-icon">电</span>电脑 / 办公 / 文具用品</li>
-        <li><span class="zsc-cate-icon">机</span>手机 / 运营商 / 数码</li>
-        <li><span class="zsc-cate-icon">生</span>生活电器 / 厨房小电 / 个护健康</li>
-        <li><span class="zsc-cate-icon">食</span>食品 / 酒类 / 生鲜 / 特产</li>
-        <li><span class="zsc-cate-icon">美</span>美妆 / 个护清洁 / 宠物</li>
-        <li><span class="zsc-cate-icon">元</span>元器件 / 劳保物资 / 五金机电</li>
-        <li><span class="zsc-cate-icon">家</span>家装 / 建材 / 家具</li>
-        <li><span class="zsc-cate-icon">居</span>家居日用 / 厨具</li>
-        <li><span class="zsc-cate-icon">鞋</span>男鞋 / 运动 / 户外</li>
-        <li><span class="zsc-cate-icon">服</span>男装 / 女装 / 童装 / 内衣</li>
-      </ul>
-    </div>
-
-    <!-- 右侧内容区 -->
-    <div class="zsc-floor-right">
-      <!-- 大 Banner -->
-      <div class="zsc-banner">
-        <span class="zsc-banner-tag">限时补贴</span>
-        <h3>奥克斯冰箱<br>爆品好价抢</h3>
-        <p>手慢无！速抢！</p>
-      </div>
-
-      <!-- 登录/每日好礼 -->
-      <div class="zsc-login-widget">
-        <div class="zsc-login-avatar">Hi</div>
-        <div style="font-size:13px;color:#666;">每日好礼</div>
-        <div style="font-size:11px;color:#999;margin-top:4px;">登录领取专属优惠</div>
-        <button class="zsc-login-btn">登录并领取</button>
-      </div>
-
-      <!-- 促销卡片1 -->
-      <div class="zsc-promo">
-        <div class="zsc-promo-img zsc-img-1"></div>
-        <div class="zsc-promo-info">
-          <div class="zsc-promo-title">国家补贴 × 超级补贴</div>
-          <div>
-            <span class="zsc-promo-price">¥121.99</span>
-            <span class="zsc-promo-old">¥517.9</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 促销卡片2 -->
-      <div class="zsc-promo">
-        <div class="zsc-promo-img zsc-img-2"></div>
-        <div class="zsc-promo-info">
-          <div class="zsc-promo-title">月末清仓日</div>
-          <div>
-            <span class="zsc-promo-price">¥9.9</span>
-            <span class="zsc-promo-old">¥59.9</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ 元素2：商品列表卡片网格 ============ -->
-  <div class="zsc-elem-title">元素2 · 商品列表卡片网格</div>
-
-  <div class="zsc-product-section">
-    <div class="zsc-section-tabs">
-      <div class="zsc-tab active">京东新品</div>
-      <div class="zsc-tab">京东直播</div>
-      <div class="zsc-tab">京东秒杀</div>
-      <div class="zsc-tab">9.9包邮</div>
-    </div>
-
-    <div class="zsc-product-grid">
-      <div class="zsc-product-card">
-        <div class="zsc-product-img zsc-img-3"></div>
-        <div class="zsc-product-info">
-          <div class="zsc-product-name">海尔冰箱京选官方旗舰 风冷无霜双门</div>
-          <div class="zsc-product-price"><small>¥</small>5.9</div>
-        </div>
-      </div>
-      <div class="zsc-product-card">
-        <div class="zsc-product-img zsc-img-4"></div>
-        <div class="zsc-product-info">
-          <div class="zsc-product-name">11.11狂欢盛典 家电数码低至6折起</div>
-          <div class="zsc-product-price"><small>¥</small>9.1<span class="zsc-product-tag">秒杀价</span></div>
-        </div>
-      </div>
-      <div class="zsc-product-card">
-        <div class="zsc-product-img zsc-img-5"></div>
-        <div class="zsc-product-info">
-          <div class="zsc-product-name">胶带办公用品 高透明加厚封箱胶带</div>
-          <div class="zsc-product-price"><small>¥</small>10.89</div>
-        </div>
-      </div>
-      <div class="zsc-product-card">
-        <div class="zsc-product-img zsc-img-6"></div>
-        <div class="zsc-product-info">
-          <div class="zsc-product-name">抽纸整箱批发 家用实惠装餐巾纸</div>
-          <div class="zsc-product-price"><small>¥</small>12.9<span class="zsc-product-tag">包邮</span></div>
+        <div>
+          <div class="zsc-thumb zsc-thumb-b" data-tag="包邮" style="background:linear-gradient(135deg,#7d2b2b,#b03c3c)"></div>
+          <div class="zsc-price">¥7.59</div>
         </div>
       </div>
     </div>
 
-    <!-- 为你推荐 -->
-    <div class="zsc-recommend-title">为你推荐</div>
-    <div class="zsc-recommend-grid">
-      <div class="zsc-recommend-card">
-        <div class="zsc-recommend-img zsc-img-7"></div>
-        <div class="zsc-recommend-info">
-          <div class="zsc-brand-tag">新品上市</div>
-          <div class="zsc-recommend-price"><small>¥</small>299</div>
+    <div class="zsc-card">
+      <div class="zsc-card-title">直播<i class="zsc-live-tag">LIVE</i><em>爆品好价</em></div>
+      <div class="zsc-pair">
+        <div>
+          <div class="zsc-thumb zsc-thumb-b" data-tag="直播中" style="background:linear-gradient(135deg,#1f3a5c,#2f5d8c)"></div>
+          <div class="zsc-price">¥116</div>
         </div>
-      </div>
-      <div class="zsc-recommend-card">
-        <div class="zsc-recommend-img zsc-img-8"></div>
-        <div class="zsc-recommend-info">
-          <div class="zsc-brand-tag">阿迪达斯</div>
-          <div class="zsc-recommend-price"><small>¥</small>299</div>
-        </div>
-      </div>
-      <div class="zsc-recommend-card">
-        <div class="zsc-recommend-img zsc-img-9"></div>
-        <div class="zsc-recommend-info">
-          <div class="zsc-brand-tag">秋冬新品</div>
-          <div class="zsc-recommend-price"><small>¥</small>599</div>
-        </div>
-      </div>
-      <div class="zsc-recommend-card">
-        <div class="zsc-recommend-img zsc-img-10"></div>
-        <div class="zsc-recommend-info">
-          <div class="zsc-brand-tag">贵州茅台</div>
-          <div class="zsc-recommend-price"><small>¥</small>2599</div>
+        <div>
+          <div class="zsc-thumb zsc-thumb-b" data-tag="直播中" style="background:linear-gradient(135deg,#5c3f6b,#8a5fa0)"></div>
+          <div class="zsc-price">¥125</div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 学生专区 + 大图 -->
+  <div class="zsc-grid2">
+    <div class="zsc-card">
+      <div class="zsc-card-title">学生专区<em>1元包邮</em></div>
+      <div class="zsc-coupon" style="margin-top:0">
+        <div class="zsc-coupon-text">试用专享券</div>
+        <div class="zsc-coupon-num">5<small>元</small></div>
+      </div>
+      <div class="zsc-coupon">
+        <div class="zsc-coupon-text">外卖餐补</div>
+        <div class="zsc-coupon-num">17<small>元</small></div>
+      </div>
+      <div class="zsc-thumb zsc-thumb-b" data-tag="学生价"
+           style="margin-top:8px;background:linear-gradient(135deg,#24402c,#3d6b4a)"></div>
+    </div>
+    <div class="zsc-card">
+      <div class="zsc-card-title">今日爆款</div>
+      <div class="zsc-thumb zsc-thumb-b" data-tag="直降"
+           style="height:96px;background:linear-gradient(135deg,#5a2f1a,#8c4a22)"></div>
+      <div class="zsc-thumb zsc-thumb-b" data-tag="秒杀"
+           style="margin-top:6px;background:linear-gradient(135deg,#3a2a4a,#5f3f7a)"></div>
+      <div class="zsc-price">¥9.9<s>¥19.9</s></div>
+    </div>
+  </div>
+
+  <!-- 大图 banner -->
+  <div class="zsc-banner">
+    <div class="zsc-banner-info">
+      <span class="zsc-banner-tag">东哥来送</span>
+      <div class="zsc-banner-name">大连本地高品质厚</div>
+      <div class="zsc-banner-desc">官方直降5% · 坏损包退 · 足斤足两</div>
+      <div class="zsc-banner-price">¥210.80<small> 到手价</small></div>
+    </div>
+  </div>
+
+  <!-- 瀑布流 -->
+  <div class="zsc-sec-title">为你推荐</div>
+  <div class="zsc-waterfall">
+    <div class="zsc-goods">
+      <div class="zsc-goods-img tall" style="background:linear-gradient(135deg,#1b2a1b,#2f4a2f)"><span>自营</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">秋冬新款加绒卫衣 男女同款 宽松连帽</div>
+        <div class="zsc-goods-price">¥89<small>起</small></div>
+        <div class="zsc-goods-sold">2.3万人已买</div>
+      </div>
+    </div>
+
+    <div class="zsc-goods">
+      <div class="zsc-goods-img" style="background:linear-gradient(135deg,#2a1f14,#4a3520)"><span>包邮</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">迪士尼正品公主玫瑰之约礼盒 送女友</div>
+        <div class="zsc-goods-price">¥229</div>
+        <div class="zsc-goods-sold">已售 8000+</div>
+      </div>
+    </div>
+
+    <div class="zsc-goods">
+      <div class="zsc-goods-img" style="background:linear-gradient(135deg,#2b2210,#5a4518)"><span>闪购</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">金至福999.9足金金条 投资收藏</div>
+        <div class="zsc-goods-price">¥999<small>起</small></div>
+        <div class="zsc-goods-sold">3044人热追</div>
+      </div>
+    </div>
+
+    <div class="zsc-goods">
+      <div class="zsc-goods-img tall" style="background:linear-gradient(135deg,#1a2230,#2c3a52)"><span>直播</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">华硕 AMD R7 9800X3D 电竞主机 整机</div>
+        <div class="zsc-goods-price">¥5999</div>
+        <div class="zsc-goods-sold">7天无理由退货</div>
+      </div>
+    </div>
+
+    <div class="zsc-goods">
+      <div class="zsc-goods-img" style="background:linear-gradient(135deg,#301a1a,#552929)"><span>秒杀</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">安踏 厚暖舒适 聚热防寒 运动羽绒服</div>
+        <div class="zsc-goods-price">¥399</div>
+        <div class="zsc-goods-sold">已售 1.1万+</div>
+      </div>
+    </div>
+
+    <div class="zsc-goods">
+      <div class="zsc-goods-img" style="background:linear-gradient(135deg,#1b2b2b,#2f4a4a)"><span>新品</span></div>
+      <div class="zsc-goods-body">
+        <div class="zsc-goods-name">鲁雅尔美式座山雕大毛领条绒加厚外套</div>
+        <div class="zsc-goods-price">¥129</div>
+        <div class="zsc-goods-sold">包邮 · 新品首发</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="zsc-tabbar">
+    <a class="zsc-tab active" href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>
+      <span class="zsc-tab-name">首页</span>
+    </a>
+    <a class="zsc-tab" href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg>
+      <span class="zsc-tab-name">国补</span>
+    </a>
+    <a class="zsc-tab" href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg>
+      <span class="zsc-tab-name">消息</span>
+      <span class="zsc-badge">1</span>
+    </a>
+    <a class="zsc-tab" href="#">
+      <svg viewBox="0 0 24 24"><path d="M7 4h2l1 2h6l3 9H8L6 6H3V4zm2 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>
+      <span class="zsc-tab-name">购物车</span>
+      <span class="zsc-badge">7</span>
+    </a>
+    <a class="zsc-tab" href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5"/></svg>
+      <span class="zsc-tab-name">我的</span>
+    </a>
+  </nav>
 </div>
-
 </body>
 </html>
