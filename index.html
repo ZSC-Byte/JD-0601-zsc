@@ -1,0 +1,158 @@
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：JD-0601-zsc 课程项目入口导航页，用于 GitHub Pages 在线预览
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD 课程项目入口 - 邹思成 23001010601</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    background: #f4f4f4; color: #333; font-size: 13px; min-height: 100vh;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .zsc-header {
+    background: #e1251b; color: #fff; padding: 26px 20px;
+  }
+  .zsc-header-inner { max-width: 1000px; margin: 0 auto; }
+  .zsc-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .zsc-subtitle { margin-top: 8px; font-size: 12.5px; opacity: .9; }
+  .zsc-subtitle span { display: inline-block; margin-right: 14px; }
+
+  .zsc-main { max-width: 1000px; margin: 0 auto; padding: 26px 20px 40px; }
+  .zsc-section-title {
+    font-size: 15px; font-weight: 700; color: #e1251b;
+    padding-left: 10px; border-left: 4px solid #e1251b; margin-bottom: 14px;
+  }
+
+  .zsc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .zsc-cards { grid-template-columns: 1fr; } }
+
+  .zsc-card {
+    display: block; background: #fff; border-radius: 8px; overflow: hidden;
+    border: 1px solid #e6e6e6; transition: box-shadow .2s, transform .2s;
+  }
+  .zsc-card:hover { box-shadow: 0 8px 22px rgba(225,37,27,.16); transform: translateY(-3px); }
+  .zsc-card-thumb {
+    height: 150px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #fdf1f0, #fde8e6);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zsc-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .zsc-card-thumb .zsc-fallback {
+    font-size: 34px; font-weight: 800; color: #e1251b; opacity: .55; letter-spacing: 2px;
+  }
+  .zsc-card-body { padding: 16px 18px 18px; }
+  .zsc-card-no {
+    display: inline-block; font-size: 11px; color: #e1251b; background: #fdf1f0;
+    border: 1px solid #f5c6c2; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+  }
+  .zsc-card-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .zsc-card-desc { font-size: 12.5px; color: #666; line-height: 1.8; }
+  .zsc-card-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .zsc-card-tags em {
+    font-style: normal; font-size: 11px; color: #888; background: #f6f6f6;
+    border-radius: 4px; padding: 3px 8px;
+  }
+  .zsc-card-go { margin-top: 14px; font-size: 12.5px; color: #e1251b; font-weight: 700; }
+
+  .zsc-reports { margin-top: 30px; }
+  .zsc-report-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .zsc-report-list { grid-template-columns: 1fr; } }
+  .zsc-report {
+    display: flex; align-items: center; gap: 12px; background: #fff;
+    border: 1px solid #e6e6e6; border-radius: 8px; padding: 14px 16px;
+  }
+  .zsc-report:hover { border-color: #e1251b; }
+  .zsc-report-icon {
+    width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0;
+    background: #e1251b; color: #fff; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zsc-report-name { font-size: 13px; font-weight: 600; }
+  .zsc-report-meta { font-size: 11.5px; color: #999; margin-top: 3px; }
+
+  .zsc-footer {
+    text-align: center; color: #999; font-size: 12px; padding: 22px 20px 30px;
+    border-top: 1px solid #e6e6e6; margin-top: 34px;
+  }
+</style>
+</head>
+<body>
+  <header class="zsc-header">
+    <div class="zsc-header-inner">
+      <div class="zsc-title">JD 课程项目 · 入口导航</div>
+      <div class="zsc-subtitle">
+        <span>姓名：邹思成</span>
+        <span>学号：23001010601</span>
+        <span>班级：计算机23006班</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="zsc-main">
+    <div class="zsc-section-title">项目页面</div>
+    <div class="zsc-cards">
+      <a class="zsc-card" href="index1.html">
+        <div class="zsc-card-thumb">
+          <img src="assets/impl_topnav_floor.jpg" alt="京东网页元素设计预览"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="zsc-fallback" style="display:none">JD 元素</div>
+        </div>
+        <div class="zsc-card-body">
+          <span class="zsc-card-no">PROJECT 01</span>
+          <div class="zsc-card-name">京东网页元素设计</div>
+          <div class="zsc-card-desc">还原京东首页三个典型网页元素：顶部导航栏（logo + 搜索 + 快捷菜单）、商品列表卡片网格、楼层分类（左分类导航 + 右内容区）。</div>
+          <div class="zsc-card-tags"><em>HTML5 语义化</em><em>CSS3 Flex</em><em>CSS Grid</em></div>
+          <div class="zsc-card-go">查看页面 →</div>
+        </div>
+      </a>
+
+      <a class="zsc-card" href="index2.html">
+        <div class="zsc-card-thumb">
+          <img src="assets/impl_nav_bottom.png" alt="图像解决方案预览"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="zsc-fallback" style="display:none">JD 图标</div>
+        </div>
+        <div class="zsc-card-body">
+          <span class="zsc-card-no">PROJECT 02</span>
+          <div class="zsc-card-name">图像解决方案</div>
+          <div class="zsc-card-desc">用两种图像技术实现京东 App 底部导航：方案一 iconfont 字体图标（@font-face + 伪元素），方案二 SVG symbol 雪碧图（currentColor 变色），支持自适应与选中态。</div>
+          <div class="zsc-card-tags"><em>iconfont</em><em>SVG Sprite</em><em>响应式</em></div>
+          <div class="zsc-card-go">查看页面 →</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="zsc-reports">
+      <div class="zsc-section-title">项目报告</div>
+      <div class="zsc-report-list">
+        <a class="zsc-report" href="23001010601-邹思成-网页元素设计项目报告.docx" download>
+          <div class="zsc-report-icon">DOC</div>
+          <div>
+            <div class="zsc-report-name">网页元素设计项目报告</div>
+            <div class="zsc-report-meta">23001010601-邹思成 · .docx 下载</div>
+          </div>
+        </a>
+        <a class="zsc-report" href="23001010601-邹思成-图像解决方案项目报告.docx" download>
+          <div class="zsc-report-icon">DOC</div>
+          <div>
+            <div class="zsc-report-name">图像解决方案项目报告</div>
+            <div class="zsc-report-meta">23001010601-邹思成 · .docx 下载</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zsc-footer">
+    JD-0601-zsc · 邹思成 23001010601 · GitHub Pages 在线预览
+  </footer>
+</body>
+</html>
